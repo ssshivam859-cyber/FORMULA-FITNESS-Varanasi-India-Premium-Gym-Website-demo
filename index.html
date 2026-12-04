@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMULA FITNESS | Varanasi, India — Premium Gym Website Demo</title>
+
+  <!-- Google Fonts: Oswald (Display Headings) & Plus Jakarta Sans (Clean UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080808',
+            charcoal: '#151515',
+            charcoalLight: '#1E1E1E',
+            brandRed: '#E50914',
+            brandRedDark: '#B80710',
+            mutedText: '#AAAAAA',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'red-glow': '0 0 30px rgba(229, 9, 20, 0.35)',
+            'red-glow-sm': '0 0 16px rgba(229, 9, 20, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Dark Mode & Custom Scrollbar */
+    body {
+      background-color: #080808;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E50914;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Subtle Geometric Carbon/Grid Texture */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Glassmorphism Nav Transition */
+    .nav-scrolled {
+      background-color: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Reveal on Scroll Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger Delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Hero Staggered Entrance */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-anim-1 { animation: heroFadeUp 0.8s ease forwards 0.1s; opacity: 0; }
+    .hero-anim-2 { animation: heroFadeUp 0.8s ease forwards 0.25s; opacity: 0; }
+    .hero-anim-3 { animation: heroFadeUp 0.8s ease forwards 0.4s; opacity: 0; }
+    .hero-anim-4 { animation: heroFadeUp 0.8s ease forwards 0.55s; opacity: 0; }
+
+    /* Card Hover Border & Elevation */
+    .premium-card {
+      background: #151515;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .premium-card:hover {
+      border-color: #E50914;
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px -15px rgba(229, 9, 20, 0.25);
+    }
+
+    /* Demo Badge Dashed Border */
+    .demo-tag {
+      border: 1px dashed rgba(229, 9, 20, 0.55);
+      background: rgba(229, 9, 20, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandRed selection:text-white">
+
+  <!-- =====================================================================
+       TOP OWNER PREVIEW TRANSPARENCY BAR (DISMISSIBLE)
+  ====================================================================== -->
+  <div id="demoBanner" class="bg-charcoal border-b border-white/10 text-xs sm:text-sm py-2.5 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 text-gray-200">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brandRed/20 border border-brandRed/50 text-brandRed font-semibold text-[11px] uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-brandRed animate-pulse"></span>
+          Owner Preview Demo
+        </span>
+        <span class="text-mutedText">
+          Crafted for <strong class="text-white">Formula Fitness, Varanasi</strong>. Placeholder rates, stock visuals & unverified items are clearly marked for owner review.
+        </span>
+      </div>
+      <div class="flex items-center gap-3 ml-auto">
+        <button onclick="openOwnerGuideModal()" class="text-white hover:text-brandRed underline underline-offset-4 font-medium transition text-xs">
+          What can be customized?
+        </button>
+        <button onclick="dismissDemoBanner()" aria-label="Dismiss banner" class="text-mutedText hover:text-white p-1 rounded-lg transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+  ====================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 bg-obsidian/75 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Custom Geometric Barbell / F Emblem SVG -->
+          <div class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 group-hover:border-brandRed flex items-center justify-center transition-all duration-300 shadow-red-glow-sm">
+            <svg class="w-6 h-6 text-brandRed" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="9" width="3.5" height="14" rx="1.5" fill="currentColor"/>
+              <rect x="6.5" y="6" width="3.5" height="20" rx="1.5" fill="white"/>
+              <rect x="22" y="6" width="3.5" height="20" rx="1.5" fill="white"/>
+              <rect x="26.5" y="9" width="3.5" height="14" rx="1.5" fill="currentColor"/>
+              <rect x="10" y="14.2" width="12" height="3.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-2xl font-bold tracking-wider text-white leading-none">
+              FORMULA <span class="text-brandRed">FITNESS</span>
+            </span>
+            <span class="text-[10px] tracking-[0.25em] text-mutedText uppercase mt-0.5">Varanasi • India</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <a href="#home" class="nav-link text-white hover:text-brandRed transition">Home</a>
+          <a href="#about" class="nav-link text-mutedText hover:text-white transition">About</a>
+          <a href="#training" class="nav-link text-mutedText hover:text-white transition">Training</a>
+          <a href="#facilities" class="nav-link text-mutedText hover:text-white transition">Facilities</a>
+          <a href="#membership" class="nav-link text-mutedText hover:text-white transition">Membership</a>
+          <a href="#gallery" class="nav-link text-mutedText hover:text-white transition">Gallery</a>
+          <a href="#contact" class="nav-link text-mutedText hover:text-white transition">Contact</a>
+        </nav>
+
+        <!-- Right Action CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button onclick="openJoinModal('General Membership')" class="hidden sm:inline-flex items-center gap-2 bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-sm font-semibold px-5 py-2.5 rounded-xl shadow-red-glow transition-all duration-300 hover:scale-[1.03] active:scale-95">
+            <span>JOIN NOW</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/10 text-white hover:border-brandRed transition">
+            <i id="menuIconOpen" data-lucide="menu" class="w-6 h-6"></i>
+            <i id="menuIconClose" data-lucide="x" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-obsidian/98 backdrop-blur-xl border-b border-white/10 px-6 pt-4 pb-8 space-y-4">
+      <div class="flex flex-col space-y-3 text-base font-medium">
+        <a href="#home" class="mobile-nav-link py-2 text-white hover:text-brandRed border-b border-white/5">Home</a>
+        <a href="#about" class="mobile-nav-link py-2 text-mutedText hover:text-white border-b border-white/5">About</a>
+        <a href="#training" class="mobile-nav-link py-2 text-mutedText hover:text-white border-b border-white/5">Training <span class="text-[10px] text-brandRed ml-1">[Demo]</span></a>
+        <a href="#facilities" class="mobile-nav-link py-2 text-mutedText hover:text-white border-b border-white/5">Facilities <span class="text-[10px] text-brandRed ml-1">[Verify]</span></a>
+        <a href="#membership" class="mobile-nav-link py-2 text-mutedText hover:text-white border-b border-white/5">Membership</a>
+        <a href="#gallery" class="mobile-nav-link py-2 text-mutedText hover:text-white border-b border-white/5">Gallery</a>
+        <a href="#contact" class="mobile-nav-link py-2 text-mutedText hover:text-white">Contact</a>
+      </div>
+      <div class="pt-2">
+        <button onclick="openJoinModal('General Membership')" class="w-full flex items-center justify-center gap-2 bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-base font-semibold py-3.5 rounded-xl shadow-red-glow transition">
+          <span>JOIN NOW</span>
+          <i data-lucide="flame" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+  ====================================================================== -->
+  <section id="home" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+    <!-- Full-Width Cinematic Gym Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/111111/E50914?text=FORMULA+FITNESS+HERO'"
+        alt="Formula Fitness Moody Athletic Gym Interior"
+        class="w-full h-full object-cover object-center scale-105"
+      />
+      <!-- Multi-layered Cinematic Dark Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/70"></div>
+      <!-- Subtle Red Ambient Glow -->
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-brandRed/20 rounded-full blur-[130px] pointer-events-none"></div>
+    </div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <!-- Location Pill Badge -->
+        <div class="hero-anim-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal/90 border border-white/15 backdrop-blur-md mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandRed opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandRed"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-white uppercase">
+            VARANASI, INDIA
+          </span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="hero-anim-2 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold uppercase leading-[1.02] tracking-tight text-white">
+          YOUR FITNESS.<br />
+          YOUR <span class="text-brandRed">FORMULA.</span><br />
+          YOUR TRANSFORMATION.
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-anim-3 mt-6 text-lg sm:text-xl text-gray-300 font-normal max-w-xl leading-relaxed">
+          Push Your Limits. Build Your Strength. Become Your Best.
+        </p>
+
+        <!-- Dual CTA Buttons -->
+        <div class="hero-anim-4 mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <button onclick="openJoinModal('Free Trial / Membership')" class="inline-flex items-center justify-center gap-2.5 bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-base sm:text-lg font-semibold px-8 py-4 rounded-xl shadow-red-glow transition-all duration-300 hover:scale-[1.02] active:scale-95">
+            <span>JOIN NOW</span>
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <a href="#about" class="inline-flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white/15 text-white border border-white/20 hover:border-white/40 backdrop-blur-md font-display uppercase tracking-wider text-base sm:text-lg font-semibold px-8 py-4 rounded-xl transition-all duration-300">
+            <span>EXPLORE OUR GYM</span>
+            <i data-lucide="compass" class="w-5 h-5 text-brandRed"></i>
+          </a>
+        </div>
+
+        <!-- Subtle Demo Concept Note -->
+        <div class="hero-anim-4 mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-mutedText">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed"></i>
+            <span>Custom Brand Concept for <strong class="text-white">Formula Fitness</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-brandRed"></i>
+            <span>100% Editable Sections, Photos & INR Pricing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#about" aria-label="Scroll to About Section" class="hidden md:flex flex-col items-center gap-2 absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-mutedText hover:text-white transition">
+      <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-white/25 flex justify-center p-1">
+        <div class="w-1 h-2 bg-brandRed rounded-full animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- =====================================================================
+       ABOUT SECTION
+  ====================================================================== -->
+  <section id="about" class="py-24 lg:py-32 bg-obsidian relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Left Column: Moody Gym Interior Image with Architectural Accent -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 group">
+            <img
+              src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/800x900/151515/FFFFFF?text=Gym+Interior+Demo'"
+              alt="Formula Fitness Gym Floor Atmosphere"
+              class="w-full h-[440px] sm:h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+
+            <!-- Floating Demo Photo Tag -->
+            <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/15 text-[11px] font-medium text-gray-300 flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-3.5 h-3.5 text-brandRed"></i>
+              <span>Sample Visual — Replace with Real Gym Photos</span>
+            </div>
+
+            <!-- Bottom Corner Brand Callout -->
+            <div class="absolute bottom-5 left-5 right-5 p-5 rounded-xl bg-charcoal/90 backdrop-blur-md border border-white/10 flex items-center justify-between">
+              <div>
+                <p class="font-display text-lg uppercase tracking-wide text-white">FORMULA FITNESS VARANASI</p>
+                <p class="text-xs text-mutedText mt-0.5">Built for discipline, consistency & real results</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-brandRed/15 border border-brandRed/40 flex items-center justify-center text-brandRed font-display font-bold text-sm">
+                FF
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Story & 3 Core Pillar Cards -->
+        <div class="lg:col-span-6 reveal delay-100">
+          <div class="inline-flex items-center gap-2 text-brandRed font-semibold text-xs uppercase tracking-[0.22em] mb-3">
+            <span class="w-8 h-[2px] bg-brandRed"></span>
+            <span>ABOUT FORMULA FITNESS</span>
+          </div>
+
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white leading-[1.08]">
+            MORE THAN A GYM. IT'S YOUR <span class="text-brandRed">FITNESS JOURNEY.</span>
+          </h2>
+
+          <p class="mt-6 text-gray-300 text-base sm:text-lg leading-relaxed">
+            Welcome to Formula Fitness, a place designed to support your fitness journey with a motivating environment, professional guidance and a positive workout atmosphere.
+          </p>
+
+          <p class="mt-4 text-mutedText text-sm sm:text-base leading-relaxed">
+            Whether you are stepping onto the gym floor for the very first time or pushing toward new personal records in Varanasi, our space is engineered to keep you focused, supported, and energized every single session.
+          </p>
+
+          <!-- Three Feature Cards -->
+          <div class="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Card 1 -->
+            <div class="premium-card p-5 rounded-2xl">
+              <div class="w-11 h-11 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed mb-4">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-lg uppercase tracking-wide text-white font-semibold">
+                Motivating Environment
+              </h3>
+              <p class="text-xs text-mutedText mt-2 leading-relaxed">
+                High-focus lighting, curated energy, and an atmosphere built to inspire effort.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="premium-card p-5 rounded-2xl">
+              <div class="w-11 h-11 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed mb-4">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-lg uppercase tracking-wide text-white font-semibold">
+                Supportive Staff
+              </h3>
+              <p class="text-xs text-mutedText mt-2 leading-relaxed">
+                Approachable guidance to help you train safely, master form, and stay accountable.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="premium-card p-5 rounded-2xl">
+              <div class="w-11 h-11 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed mb-4">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-lg uppercase tracking-wide text-white font-semibold">
+                Fitness Community
+              </h3>
+              <p class="text-xs text-mutedText mt-2 leading-relaxed">
+                Train alongside dedicated Varanasi fitness enthusiasts who lift each other up.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TRAINING SECTION (DEMO CONTENT MARKED FOR OWNER VERIFICATION)
+  ====================================================================== -->
+  <section id="training" class="py-24 lg:py-32 bg-charcoal/50 bg-grid-pattern border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full demo-tag text-brandRed text-[11px] font-semibold uppercase tracking-wider mb-4">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            <span>SAMPLE PROGRAMS — PENDING OWNER VERIFICATION</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white leading-tight">
+            TRAINING <span class="text-brandRed">DISCIPLINES</span>
+          </h2>
+        </div>
+        <p class="text-mutedText text-sm sm:text-base max-w-md">
+          Below is a sample showcase of training programs. Final offerings, batch timings, and trainer specialties will be confirmed directly with the Formula Fitness owner.
+        </p>
+      </div>
+
+      <!-- 4 Training Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- 1. Strength Training -->
+        <div class="reveal group relative h-[410px] rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed transition-all duration-500">
+          <img
+            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x800/151515/E50914?text=Strength+Training'"
+            alt="Strength Training Demo"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/20"></div>
+
+          <!-- Top Demo Pill -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-white/15 text-[10px] uppercase tracking-wider text-gray-300 font-semibold">
+              Demo Content
+            </span>
+            <div class="w-10 h-10 rounded-xl bg-brandRed text-white flex items-center justify-center shadow-red-glow-sm">
+              <i data-lucide="dumbbell" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Text -->
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <h3 class="font-display text-2xl uppercase font-bold text-white tracking-wide group-hover:text-brandRed transition">
+              Strength Training
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              Free weights, compound lifting, and progressive resistance routines tailored for muscle and power.
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-mutedText">
+              <span>Schedule: [Verify w/ Owner]</span>
+              <span class="text-brandRed font-semibold">Sample</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Cardio Workouts -->
+        <div class="reveal delay-100 group relative h-[410px] rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed transition-all duration-500">
+          <img
+            src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x800/151515/E50914?text=Cardio+Workouts'"
+            alt="Cardio Workouts Demo"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/20"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-white/15 text-[10px] uppercase tracking-wider text-gray-300 font-semibold">
+              Demo Content
+            </span>
+            <div class="w-10 h-10 rounded-xl bg-brandRed text-white flex items-center justify-center shadow-red-glow-sm">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <h3 class="font-display text-2xl uppercase font-bold text-white tracking-wide group-hover:text-brandRed transition">
+              Cardio Workouts
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              High-energy endurance conditioning designed to elevate stamina, heart health, and calorie burn.
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-mutedText">
+              <span>Schedule: [Verify w/ Owner]</span>
+              <span class="text-brandRed font-semibold">Sample</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Aerobics Training -->
+        <div class="reveal delay-200 group relative h-[410px] rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed transition-all duration-500">
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x800/151515/E50914?text=Aerobics+Training'"
+            alt="Aerobics Training Demo"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/20"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-white/15 text-[10px] uppercase tracking-wider text-gray-300 font-semibold">
+              Demo Content
+            </span>
+            <div class="w-10 h-10 rounded-xl bg-brandRed text-white flex items-center justify-center shadow-red-glow-sm">
+              <i data-lucide="flame" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <h3 class="font-display text-2xl uppercase font-bold text-white tracking-wide group-hover:text-brandRed transition">
+              Aerobics Training
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              Dynamic, rhythmic group movement sessions focused on agility, flexibility, and active fat loss.
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-mutedText">
+              <span>Schedule: [Verify w/ Owner]</span>
+              <span class="text-brandRed font-semibold">Sample</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Personal Training -->
+        <div class="reveal delay-300 group relative h-[410px] rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed transition-all duration-500">
+          <img
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x800/151515/E50914?text=Personal+Training'"
+            alt="Personal Training Demo"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/20"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-white/15 text-[10px] uppercase tracking-wider text-gray-300 font-semibold">
+              Demo Content
+            </span>
+            <div class="w-10 h-10 rounded-xl bg-brandRed text-white flex items-center justify-center shadow-red-glow-sm">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <h3 class="font-display text-2xl uppercase font-bold text-white tracking-wide group-hover:text-brandRed transition">
+              Personal Training
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              Dedicated 1-on-1 coaching, custom workout programming, and progress tracking for faster milestones.
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-mutedText">
+              <span>Schedule: [Verify w/ Owner]</span>
+              <span class="text-brandRed font-semibold">Sample</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FACILITIES SECTION (CHECKLIST TO VERIFY WITH OWNER)
+  ====================================================================== -->
+  <section id="facilities" class="py-24 lg:py-32 bg-obsidian border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full demo-tag text-brandRed text-[11px] font-semibold uppercase tracking-wider mb-4">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+          <span>FACILITIES CHECKLIST — TO BE VERIFIED WITH OWNER</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">
+          DESIGNED FOR <span class="text-brandRed">PEAK PERFORMANCE</span>
+        </h2>
+        <p class="mt-4 text-mutedText text-sm sm:text-base">
+          Proposed facility highlights for Formula Fitness, Varanasi. Each amenity below can be confirmed, renamed, or expanded after an on-site walkthrough.
+        </p>
+      </div>
+
+      <!-- Bento / Responsive Grid of 5 Facilities -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Facility 1 -->
+        <div class="premium-card p-7 rounded-2xl reveal flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-mutedText">
+                Verify w/ Owner
+              </span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white font-semibold tracking-wide">
+              Modern Workout Equipment
+            </h3>
+            <p class="text-sm text-mutedText mt-3 leading-relaxed">
+              Placeholder highlight for biomechanically engineered strength machines, racks, dumbbells, and cardio stations.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-gray-400">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Ready to customize with exact brand/machine list</span>
+          </div>
+        </div>
+
+        <!-- Facility 2 -->
+        <div class="premium-card p-7 rounded-2xl reveal delay-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed">
+                <i data-lucide="maximize-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-mutedText">
+                Verify w/ Owner
+              </span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white font-semibold tracking-wide">
+              Workout Area
+            </h3>
+            <p class="text-sm text-mutedText mt-3 leading-relaxed">
+              Placeholder highlight for an organized, well-ventilated gym floor allowing smooth movement during peak hours.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-gray-400">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Add square footage & zone layout upon confirmation</span>
+          </div>
+        </div>
+
+        <!-- Facility 3 -->
+        <div class="premium-card p-7 rounded-2xl reveal delay-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed">
+                <i data-lucide="wind" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-mutedText">
+                Verify w/ Owner
+              </span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white font-semibold tracking-wide">
+              Steam Bath
+            </h3>
+            <p class="text-sm text-mutedText mt-3 leading-relaxed">
+              Placeholder highlight for post-workout muscle recovery and relaxation amenities (subject to facility confirmation).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-gray-400">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Toggleable based on availability & tier access</span>
+          </div>
+        </div>
+
+        <!-- Facility 4 -->
+        <div class="premium-card p-7 rounded-2xl reveal flex flex-col justify-between lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-mutedText">
+                Verify w/ Owner
+              </span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white font-semibold tracking-wide">
+              Training Space
+            </h3>
+            <p class="text-sm text-mutedText mt-3 leading-relaxed">
+              Placeholder highlight for dedicated functional turf, stretching, core conditioning, or group aerobics space.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-gray-400">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Customizable for functional or group sessions</span>
+          </div>
+        </div>
+
+        <!-- Facility 5 (Spans 2 columns on large screens for balanced bento symmetry) -->
+        <div class="premium-card p-7 rounded-2xl reveal delay-100 md:col-span-2 lg:col-span-2 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute right-0 bottom-0 w-56 h-56 bg-brandRed/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-mutedText">
+                Core Experience • Verify w/ Owner
+              </span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white font-semibold tracking-wide">
+              Welcoming Environment
+            </h3>
+            <p class="text-sm text-gray-300 mt-3 leading-relaxed max-w-2xl">
+              Clean, hygienic, and beginner-friendly atmosphere in Varanasi where every member—regardless of starting fitness level—feels respected, safe, and motivated from day one.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-mutedText">
+            <span>Includes hygiene standards, locker options & member support details once confirmed.</span>
+            <button onclick="openOwnerGuideModal()" class="text-brandRed hover:underline font-semibold inline-flex items-center gap-1">
+              <span>Preview Owner Customization</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MEMBERSHIP SECTION (PLACEHOLDER PRICING FOR OWNER CUSTOMIZATION)
+  ====================================================================== -->
+  <section id="membership" class="py-24 lg:py-32 bg-charcoal/40 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full demo-tag text-brandRed text-[11px] font-semibold uppercase tracking-wider mb-4">
+          <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+          <span>PLACEHOLDER PRICING — CUSTOMIZE FINAL INR RATES</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">
+          CHOOSE YOUR <span class="text-brandRed">FITNESS JOURNEY</span>
+        </h2>
+        <p class="mt-4 text-mutedText text-sm sm:text-base">
+          Interactive membership tier preview. Toggle durations below to see how your future members will explore plans once your official Varanasi pricing is plugged in.
+        </p>
+
+        <!-- Interactive Billing Cycle Toggle -->
+        <div class="mt-8 inline-flex items-center p-1.5 rounded-xl bg-charcoal border border-white/10">
+          <button type="button" data-cycle="monthly" class="billing-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider transition bg-brandRed text-white">
+            Monthly
+          </button>
+          <button type="button" data-cycle="quarterly" class="billing-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider transition text-mutedText hover:text-white">
+            Quarterly
+          </button>
+          <button type="button" data-cycle="annual" class="billing-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider transition text-mutedText hover:text-white">
+            Annual <span class="text-[10px] opacity-80">(Save %)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Pricing Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+        <!-- TIER 1: BASIC MEMBERSHIP -->
+        <div class="premium-card rounded-2xl p-8 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl uppercase tracking-wider text-white font-bold">
+                BASIC MEMBERSHIP
+              </span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-white/5 text-mutedText border border-white/10">
+                Starter
+              </span>
+            </div>
+
+            <div class="mt-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="price-display font-display text-4xl sm:text-5xl font-bold text-white" data-monthly="₹X,XXX" data-quarterly="₹X,XXX" data-annual="₹XX,XXX">
+                  ₹X,XXX
+                </span>
+                <span class="cycle-label text-sm text-mutedText">/ month</span>
+              </div>
+              <p class="text-[11px] text-brandRed mt-1.5 font-medium">
+                *Demo Placeholder Rate — Set your actual fee
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-gray-300">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Full Gym Floor & Cardio Area Access</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Initial Fitness & Body Assessment <span class="text-xs text-mutedText">[Demo]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Locker & Changing Room Access <span class="text-xs text-mutedText">[Verify]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>General Floor Trainer Guidance</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openJoinModal('Basic Membership')" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-white/5 hover:bg-brandRed text-white border border-white/15 hover:border-brandRed font-display uppercase tracking-wider text-base font-semibold transition-all duration-300">
+            SELECT BASIC PLAN
+          </button>
+        </div>
+
+        <!-- TIER 2: STANDARD MEMBERSHIP (MOST POPULAR HIGHLIGHTED) -->
+        <div class="relative rounded-2xl p-8 bg-charcoal border-2 border-brandRed shadow-red-glow flex flex-col justify-between reveal delay-100 lg:-translate-y-3">
+          <!-- Popular Ribbon -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brandRed text-white font-display text-xs uppercase tracking-[0.2em] font-bold px-4 py-1 rounded-full shadow-md">
+            MOST POPULAR • DEMO
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl uppercase tracking-wider text-white font-bold">
+                STANDARD MEMBERSHIP
+              </span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-brandRed/20 text-brandRed border border-brandRed/40 font-semibold">
+                Best Value
+              </span>
+            </div>
+
+            <div class="mt-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="price-display font-display text-4xl sm:text-5xl font-bold text-white" data-monthly="₹X,XXX" data-quarterly="₹X,XXX" data-annual="₹XX,XXX">
+                  ₹X,XXX
+                </span>
+                <span class="cycle-label text-sm text-mutedText">/ month</span>
+              </div>
+              <p class="text-[11px] text-brandRed mt-1.5 font-medium">
+                *Demo Placeholder Rate — Set your actual fee
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-gray-200">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Everything in <strong>Basic Membership</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Group Aerobics & Cardio Sessions <span class="text-xs text-mutedText">[Demo]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Customized Workout Routine Chart <span class="text-xs text-mutedText">[Demo]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Monthly Progress Check-In</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Basic Nutrition Guidance <span class="text-xs text-mutedText">[Verify]</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openJoinModal('Standard Membership')" class="mt-8 w-full py-4 px-6 rounded-xl bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-base font-semibold shadow-red-glow transition-all duration-300 hover:scale-[1.02]">
+            SELECT STANDARD PLAN
+          </button>
+        </div>
+
+        <!-- TIER 3: PREMIUM MEMBERSHIP -->
+        <div class="premium-card rounded-2xl p-8 flex flex-col justify-between reveal delay-200">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl uppercase tracking-wider text-white font-bold">
+                PREMIUM MEMBERSHIP
+              </span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-white/5 text-mutedText border border-white/10">
+                All-Access
+              </span>
+            </div>
+
+            <div class="mt-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="price-display font-display text-4xl sm:text-5xl font-bold text-white" data-monthly="₹X,XXX" data-quarterly="₹X,XXX" data-annual="₹XX,XXX">
+                  ₹X,XXX
+                </span>
+                <span class="cycle-label text-sm text-mutedText">/ month</span>
+              </div>
+              <p class="text-[11px] text-brandRed mt-1.5 font-medium">
+                *Demo Placeholder Rate — Set your actual fee
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-gray-300">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Everything in <strong>Standard Membership</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Dedicated Personal Training Sessions <span class="text-xs text-mutedText">[Demo]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Steam Bath & Recovery Access <span class="text-xs text-mutedText">[Verify]</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Tailored Diet & Transformation Roadmap</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-brandRed shrink-0 mt-0.5"></i>
+                <span>Priority Scheduling & Guest Pass <span class="text-xs text-mutedText">[Demo]</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openJoinModal('Premium Membership')" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-white/5 hover:bg-brandRed text-white border border-white/15 hover:border-brandRed font-display uppercase tracking-wider text-base font-semibold transition-all duration-300">
+            SELECT PREMIUM PLAN
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       GALLERY SECTION (WITH INTERACTIVE LIGHTBOX)
+  ====================================================================== -->
+  <section id="gallery" class="py-24 lg:py-32 bg-obsidian border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 text-brandRed font-semibold text-xs uppercase tracking-[0.22em] mb-3">
+            <span class="w-8 h-[2px] bg-brandRed"></span>
+            <span>VISUAL ATMOSPHERE</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">
+            INSIDE THE <span class="text-brandRed">ARENA</span>
+          </h2>
+        </div>
+        <p class="text-mutedText text-xs sm:text-sm max-w-md">
+          *Demo stock imagery shown for visual layout preview. Click any photo to inspect fullscreen—ready to be replaced with official photography of Formula Fitness, Varanasi.
+        </p>
+      </div>
+
+      <!-- Asymmetric Bento Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[240px]">
+
+        <!-- Gallery Item 1 (Large 2x2) -->
+        <div onclick="openLightbox(0)" class="gallery-item sm:col-span-2 sm:row-span-2 relative rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed cursor-pointer group reveal">
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.src='https://placehold.co/800x800/151515/FFFFFF?text=Free+Weights+Zone'"
+            alt="Heavy Barbell & Strength Zone"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-brandRed font-semibold">Sample Photo 01</span>
+              <h3 class="font-display text-xl uppercase text-white">Free Weights & Strength Floor</h3>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-brandRed transition">
+              <i data-lucide="maximize" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div onclick="openLightbox(1)" class="gallery-item relative rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed cursor-pointer group reveal delay-100">
+          <img
+            src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x600/151515/FFFFFF?text=Dumbbell+Rack'"
+            alt="Dumbbell Rack"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <span class="font-display text-sm uppercase text-white">Dumbbell Arsenal</span>
+            <i data-lucide="maximize" class="w-4 h-4 text-brandRed"></i>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div onclick="openLightbox(2)" class="gallery-item relative rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed cursor-pointer group reveal delay-200">
+          <img
+            src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x600/151515/FFFFFF?text=Conditioning+Zone'"
+            alt="Conditioning Zone"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <span class="font-display text-sm uppercase text-white">Conditioning & Turf</span>
+            <i data-lucide="maximize" class="w-4 h-4 text-brandRed"></i>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 (Wide 2 cols) -->
+        <div onclick="openLightbox(3)" class="gallery-item sm:col-span-2 relative rounded-2xl overflow-hidden border border-white/10 hover:border-brandRed cursor-pointer group reveal delay-200">
+          <img
+            src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1000&q=80"
+            onerror="this.src='https://placehold.co/800x400/151515/FFFFFF?text=Cardio+Performance'"
+            alt="Cardio & Endurance Line"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-brandRed font-semibold">Sample Photo 04</span>
+              <h3 class="font-display text-lg uppercase text-white">Endurance & Cardio Deck</h3>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-brandRed transition">
+              <i data-lucide="maximize" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT & TRIAL BOOKING SECTION
+  ====================================================================== -->
+  <section id="contact" class="py-24 lg:py-32 bg-charcoal/50 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Column: Varanasi Location & Gym Info Card -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 text-brandRed font-semibold text-xs uppercase tracking-[0.22em]">
+            <span class="w-8 h-[2px] bg-brandRed"></span>
+            <span>VISIT US IN VARANASI</span>
+          </div>
+
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white leading-tight">
+            START YOUR <span class="text-brandRed">FORMULA</span> TODAY.
+          </h2>
+
+          <p class="text-mutedText text-sm sm:text-base leading-relaxed">
+            Have questions about memberships, trial workouts, or facilities? Reach out directly or visit Formula Fitness in Varanasi.
+          </p>
+
+          <!-- Location Details Card -->
+          <div class="premium-card p-6 rounded-2xl space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-display text-base uppercase text-white tracking-wide">Location</h4>
+                <p class="text-sm text-gray-300 mt-0.5">Formula Fitness, Varanasi, Uttar Pradesh, India</p>
+                <p class="text-[11px] text-brandRed mt-0.5">[Insert Exact Landmark / Street Address]</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-4 border-t border-white/5">
+              <div class="w-10 h-10 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-display text-base uppercase text-white tracking-wide">Phone / WhatsApp</h4>
+                <p class="text-sm text-gray-300 mt-0.5">+91 XXXXX XXXXX <span class="text-xs text-mutedText">[Demo]</span></p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-4 border-t border-white/5">
+              <div class="w-10 h-10 rounded-xl bg-brandRed/15 border border-brandRed/30 flex items-center justify-center text-brandRed shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-display text-base uppercase text-white tracking-wide">Gym Hours <span class="text-xs text-mutedText font-sans lowercase">[Verify]</span></h4>
+                <p class="text-sm text-gray-300 mt-0.5">Mon – Sat: 5:30 AM – 10:00 PM</p>
+                <p class="text-xs text-mutedText mt-0.5">Sunday: Morning Batch / Closed [Confirm w/ Owner]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Lead / Free Trial Form -->
+        <div class="lg:col-span-7 reveal delay-100">
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase text-white font-bold">
+                  BOOK A FREE TRIAL / INQUIRY
+                </h3>
+                <p class="text-xs sm:text-sm text-mutedText mt-1">
+                  Interactive lead capture demo — submissions can connect directly to your WhatsApp or Email.
+                </p>
+              </div>
+              <span class="hidden sm:inline-block px-3 py-1 rounded-full demo-tag text-brandRed text-[10px] font-semibold uppercase">
+                Live Form Demo
+              </span>
+            </div>
+
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2">Full Name *</label>
+                  <input type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm transition" />
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2">Phone Number *</label>
+                  <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm transition" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2">Fitness Goal</label>
+                  <select class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm transition">
+                    <option value="Strength & Muscle">Strength & Muscle Building</option>
+                    <option value="Weight Loss & Cardio">Weight Loss & Conditioning</option>
+                    <option value="General Fitness">General Fitness & Stamina</option>
+                    <option value="Personal Training">1-on-1 Personal Training</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2">Interested Plan</label>
+                  <select class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm transition">
+                    <option value="Free Trial Pass">1-Day Free Trial Pass</option>
+                    <option value="Basic Membership">Basic Membership [Demo]</option>
+                    <option value="Standard Membership">Standard Membership [Demo]</option>
+                    <option value="Premium Membership">Premium Membership [Demo]</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2">Message (Optional)</label>
+                <textarea rows="3" placeholder="Preferred workout time or any questions for our trainers..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm transition"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-base sm:text-lg font-semibold shadow-red-glow transition-all duration-300 flex items-center justify-center gap-2">
+                <span>SEND INQUIRY</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Form Submission Confirmation Box -->
+            <div id="contactSuccess" class="hidden mt-6 p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Demo Inquiry Received!</p>
+                <p class="text-xs text-gray-300 mt-1">
+                  In the live website for <strong>Formula Fitness, Varanasi</strong>, this message will immediately notify your front desk or open a pre-filled WhatsApp chat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-obsidian border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div>
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-charcoal border border-brandRed/50 flex items-center justify-center text-brandRed font-display font-bold">
+              FF
+            </div>
+            <span class="font-display text-2xl font-bold tracking-wider text-white">
+              FORMULA <span class="text-brandRed">FITNESS</span>
+            </span>
+          </a>
+          <p class="text-mutedText text-sm mt-3 max-w-sm">
+            Push Your Limits. Build Your Strength. Become Your Best. Proudly serving the fitness community in Varanasi, India.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap gap-6 text-sm text-mutedText">
+          <a href="#home" class="hover:text-white transition">Home</a>
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#training" class="hover:text-white transition">Training</a>
+          <a href="#facilities" class="hover:text-white transition">Facilities</a>
+          <a href="#membership" class="hover:text-white transition">Membership</a>
+          <a href="#gallery" class="hover:text-white transition">Gallery</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </div>
+
+        <!-- Social Placeholders -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-brandRed hover:text-brandRed flex items-center justify-center text-gray-300 transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-brandRed hover:text-brandRed flex items-center justify-center text-gray-300 transition">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-brandRed hover:text-brandRed flex items-center justify-center text-gray-300 transition">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Demo Disclaimer -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+        <p>© 2026 Formula Fitness, Varanasi. All rights reserved.</p>
+        <p class="px-3 py-1 rounded-full bg-charcoal border border-white/10 text-gray-400">
+          Personalized Website Concept Demo • Prepared for Business Owner Review
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: JOIN NOW / MEMBERSHIP INQUIRY MODAL
+  ====================================================================== -->
+  <div id="joinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-charcoal border border-white/15 rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl animate-[heroFadeUp_0.3s_ease]">
+      <button onclick="closeJoinModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-xl bg-obsidian text-mutedText hover:text-white border border-white/10 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brandRed/15 border border-brandRed/40 text-brandRed text-[10px] font-semibold uppercase tracking-wider mb-3">
+        Formula Fitness • Varanasi
+      </div>
+
+      <h3 class="font-display text-3xl uppercase font-bold text-white">
+        CLAIM YOUR <span class="text-brandRed">SPOT</span>
+      </h3>
+      <p class="text-xs text-mutedText mt-1">
+        Selected Option: <strong id="selectedPlanLabel" class="text-white">General Membership</strong>
+      </p>
+
+      <form id="modalJoinForm" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-1.5">Your Name *</label>
+          <input type="text" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-1.5">Mobile / WhatsApp Number *</label>
+          <input type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-1.5">Preferred Time Slot</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-brandRed focus:outline-none text-white text-sm">
+            <option>Morning (6:00 AM – 10:00 AM)</option>
+            <option>Afternoon (12:00 PM – 4:00 PM)</option>
+            <option>Evening (5:00 PM – 9:30 PM)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider text-base font-semibold shadow-red-glow transition">
+          REQUEST CALLBACK / FREE TRIAL
+        </button>
+      </form>
+
+      <div id="modalJoinSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+        <strong>Request Sent (Demo)!</strong> Our team at Formula Fitness, Varanasi will reach out shortly to confirm your visit.
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: OWNER CUSTOMIZATION GUIDE MODAL
+  ====================================================================== -->
+  <div id="ownerGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-charcoal border border-brandRed/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeOwnerGuideModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-xl bg-obsidian text-mutedText hover:text-white border border-white/10 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-xs font-semibold uppercase tracking-widest text-brandRed">Owner Launch Checklist</span>
+      <h3 class="font-display text-3xl uppercase font-bold text-white mt-1">
+        READY TO GO LIVE IN VARANASI
+      </h3>
+      <p class="text-sm text-mutedText mt-2">
+        This demo is engineered specifically for <strong class="text-white">Formula Fitness</strong>. Before publishing live, we simply plug in your verified details:
+      </p>
+
+      <ul class="mt-5 space-y-3 text-sm text-gray-200">
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0 mt-1"></i>
+          <span><strong>Real Gym Photography:</strong> Replace sample stock visuals with high-res photos of your equipment, interior, and trainers.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0 mt-1"></i>
+          <span><strong>Verified Services & Amenities:</strong> Confirm Strength, Cardio, Aerobics, Personal Training, Steam Bath, and floor features.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0 mt-1"></i>
+          <span><strong>Official INR Pricing:</strong> Replace <code class="text-brandRed">₹X,XXX</code> placeholders with your actual Monthly, Quarterly & Annual rates.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0 mt-1"></i>
+          <span><strong>Varanasi Address & Direct WhatsApp:</strong> Add your exact Google Maps pin, phone number, and instant WhatsApp booking button.</span>
+        </li>
+      </ul>
+
+      <button onclick="closeOwnerGuideModal()" class="mt-6 w-full py-3 rounded-xl bg-brandRed hover:bg-brandRedDark text-white font-display uppercase tracking-wider font-semibold transition">
+        GOT IT — CONTINUE EXPLORING DEMO
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: GALLERY LIGHTBOX VIEWER
+  ====================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-lg">
+    <button onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-5 right-5 p-3 rounded-xl bg-charcoal border border-white/15 text-white hover:border-brandRed transition z-10">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <button onclick="changeLightboxImage(-1)" aria-label="Previous Image" class="absolute left-4 sm:left-8 p-3 rounded-xl bg-charcoal/90 border border-white/15 text-white hover:border-brandRed transition z-10">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Gallery Preview" class="max-h-[78vh] w-auto rounded-2xl border border-white/15 object-contain shadow-2xl" />
+      <p id="lightboxCaption" class="mt-4 font-display text-lg uppercase tracking-wider text-white text-center"></p>
+    </div>
+
+    <button onclick="changeLightboxImage(1)" aria-label="Next Image" class="absolute right-4 sm:right-8 p-3 rounded-xl bg-charcoal/90 border border-white/15 text-white hover:border-brandRed transition z-10">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+  ====================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Sticky Navbar Scroll Effect & Active Link Highlighting
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+
+      // Highlight active section in desktop nav
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-white', 'font-semibold');
+        link.classList.add('text-mutedText');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.remove('text-mutedText');
+          link.classList.add('text-white', 'font-semibold');
+        }
+      });
+    });
+
+    // 2. Mobile Hamburger Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. Scroll Reveal Animations via IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 4. Interactive Billing Cycle Toggle (Membership Section)
+    const billingBtns = document.querySelectorAll('.billing-btn');
+    const priceDisplays = document.querySelectorAll('.price-display');
+    const cycleLabels = document.querySelectorAll('.cycle-label');
+
+    const cycleTextMap = {
+      monthly: '/ month',
+      quarterly: '/ quarter',
+      annual: '/ year'
+    };
+
+    billingBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedCycle = btn.getAttribute('data-cycle');
+
+        billingBtns.forEach(b => {
+          b.classList.remove('bg-brandRed', 'text-white');
+          b.classList.add('text-mutedText');
+        });
+        btn.classList.remove('text-mutedText');
+        btn.classList.add('bg-brandRed', 'text-white');
+
+        priceDisplays.forEach(priceEl => {
+          priceEl.textContent = priceEl.getAttribute(`data-${selectedCycle}`);
+        });
+
+        cycleLabels.forEach(labelEl => {
+          labelEl.textContent = cycleTextMap[selectedCycle];
+        });
+      });
+    });
+
+    // 5. Join Now Modal Controls
+    const joinModal = document.getElementById('joinModal');
+    const selectedPlanLabel = document.getElementById('selectedPlanLabel');
+    const modalJoinForm = document.getElementById('modalJoinForm');
+    const modalJoinSuccess = document.getElementById('modalJoinSuccess');
+
+    function openJoinModal(planName) {
+      selectedPlanLabel.textContent = planName;
+      modalJoinSuccess.classList.add('hidden');
+      modalJoinForm.reset();
+      joinModal.classList.remove('hidden');
+      joinModal.classList.add('flex');
+    }
+
+    function closeJoinModal() {
+      joinModal.classList.add('hidden');
+      joinModal.classList.remove('flex');
+    }
+
+    modalJoinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modalJoinSuccess.classList.remove('hidden');
+      setTimeout(() => {
+        closeJoinModal();
+      }, 2400);
+    });
+
+    // 6. Owner Guide Modal & Top Banner Dismiss
+    const ownerGuideModal = document.getElementById('ownerGuideModal');
+    function openOwnerGuideModal() {
+      ownerGuideModal.classList.remove('hidden');
+      ownerGuideModal.classList.add('flex');
+    }
+    function closeOwnerGuideModal() {
+      ownerGuideModal.classList.add('hidden');
+      ownerGuideModal.classList.remove('flex');
+    }
+    function dismissDemoBanner() {
+      document.getElementById('demoBanner').style.display = 'none';
+    }
+
+    // 7. Contact Form Submission Feedback
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactSuccess.classList.remove('hidden');
+      contactForm.reset();
+    });
+
+    // 8. Gallery Lightbox Viewer
+    const galleryImages = [
+      {
+        src: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Free Weights & Strength Floor — Sample Demo Image'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Dumbbell Arsenal — Sample Demo Image'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Conditioning & Functional Turf — Sample Demo Image'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Endurance & Cardio Deck — Sample Demo Image'
+      }
+    ];
+
+    let currentGalleryIdx = 0;
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(index) {
+      currentGalleryIdx = index;
+      updateLightbox();
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    function changeLightboxImage(step) {
+      currentGalleryIdx = (currentGalleryIdx + step + galleryImages.length) % galleryImages.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      lightboxImg.src = galleryImages[currentGalleryIdx].src;
+      lightboxCaption.textContent = galleryImages[currentGalleryIdx].caption;
+    }
+
+    // Close modals on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeJoinModal();
+        closeOwnerGuideModal();
+        closeLightbox();
+      } else if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') changeLightboxImage(1);
+        if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+      }
+    });
+
+    [joinModal, ownerGuideModal, lightboxModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeJoinModal();
+          closeOwnerGuideModal();
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
